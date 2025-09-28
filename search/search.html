@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAYA Code Search | ForgeCrypt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="search_style.css">
+    <link rel="shortcut icon" href="../favicon.png" type="image/x-icon">
+</head>
+<body>
+    <header class="app-header">
+        <a href="../index.html" class="logo-link">
+            <div class="logo">MAYA Code Search <span>by ForgeCrypt</span></div>
+        </a>
+        <nav>
+            <select id="languageSwitcher">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+        </nav>
+    </header>
+
+    <main class="search-page-main">
+        <div class="search-container">
+            <h1 data-lang="title">Ayush-Biomedical Code Explorer</h1>
+            <p data-lang="subtitle">Search by Disease, Symptom, NAMASTE/ICD Code, or Medicine to find mappings.</p>
+            <div class="search-wrapper">
+                <input type="text" id="mainSearch" class="search-bar" placeholder="Enter a term to search...">
+                <div class="autocomplete-suggestions" id="autocompleteSuggestions"></div>
+            </div>
+            <button class="btn-reset" id="resetBtn" data-lang="reset_selections">Reset All Selections</button>
+        </div>
+
+        <div class="selected-results-container" id="selectedResultsContainer"></div>
+    </main>
+
+    <div class="popup-overlay" id="confirmPopup">
+        <div class="popup">
+            <h2 id="confirmTitle" data-lang="confirm_action">Confirm Action</h2>
+            <p id="confirmMessage"></p>
+            <div class="popup-actions">
+                <button type="button" class="btn-secondary" id="cancelBtn" data-lang="cancel">Cancel</button>
+                <button type="button" class="btn-danger" id="confirmBtn" data-lang="confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="search_script.js"></script>
+</body>
+</html>

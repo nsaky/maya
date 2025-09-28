@@ -1,0 +1,393 @@
+:root {
+    --primary-color: #3B82F6;
+    --secondary-color: #F97316;
+    --background-color: #F8FAFC;
+    --text-color: #1E293B;
+    --card-bg: #FFFFFF;
+    --border-color: #E2E8F0;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --font-family: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2.5rem;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* Add these styles for the logo link and span */
+.logo-link {
+    text-decoration: none;
+}
+
+.logo span {
+    font-weight: 600;
+    color: #64748B;
+    font-size: 1rem;
+}
+
+#languageSwitcher {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 2rem 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-family: var(--font-family);
+    border-radius: 8px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+}
+
+.search-page-main {
+    padding: 2.5rem;
+    max-width: 900px;
+    margin: auto;
+}
+
+.search-container {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.search-container h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.search-container p {
+    font-size: 1.1rem;
+    color: #475569;
+    margin-bottom: 2rem;
+}
+
+.search-wrapper {
+    position: relative;
+    max-width: 700px;
+    margin: auto;
+}
+
+.search-bar {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    box-sizing: border-box;
+}
+.search-bar:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.autocomplete-suggestions {
+    position: absolute;
+    width: 100%;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: var(--shadow);
+    text-align: left;
+}
+
+.suggestion-card {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    position: relative;
+}
+.suggestion-card:hover {
+    background-color: #f1f5f9;
+}
+.suggestion-card:last-child {
+    border-bottom: none;
+}
+.suggestion-card p {
+    margin: 0.2rem 0;
+    font-size: 0.9rem;
+}
+.suggestion-card strong {
+    color: #475569;
+}
+.confidence-score {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.selected-results-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.result-card {
+    background-color: var(--card-bg);
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.result-card h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+.result-card p {
+    margin: 0.5rem 0;
+}
+
+/* --- Add this new rule to your existing search_style.css file --- */
+.btn-reset {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.3s;
+}
+
+.btn-reset:hover {
+    background-color: #e2e8f0;
+}
+
+/* --- Add/Update these rules in your existing search_style.css file --- */
+
+.result-card {
+    background-color: var(--card-bg);
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    position: relative; /* Needed for positioning the close button */
+}
+
+/* NEW: Style for the cross button on each result card */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    background-color: #f1f5f9;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.close-btn:hover {
+    background-color: #e2e8f0;
+    color: var(--text-color);
+}
+
+.btn-reset {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.3s;
+}
+
+.btn-reset:hover {
+    background-color: #e2e8f0;
+}
+
+/* --- Add/Update these rules in your existing search_style.css file --- */
+
+/* This hides the popup by default and adds a smooth transition */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    visibility: hidden; /* Hide by default */
+    opacity: 0;         /* Make it invisible */
+    transition: visibility 0s, opacity 0.3s;
+}
+
+/* This makes the popup visible when the 'active' class is added by JavaScript */
+.popup-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.popup {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Beautified Confirmation Popup --- */
+
+/* Add a subtle animation for the popup appearing */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* This targets the main popup box */
+.popup {
+    background-color: var(--card-bg);
+    padding: 2rem 2.5rem;
+    border-radius: 16px; /* A softer, more modern radius */
+    width: 90%;
+    max-width: 450px; /* Slightly narrower for a better look */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    text-align: center; /* Center all content */
+    border: 1px solid var(--border-color);
+    animation: fadeIn 0.2s ease-out;
+}
+
+/* Add an icon before the title */
+.popup h2::before {
+    content: '⚠️'; /* Warning icon */
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.popup h2 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.popup p {
+    color: #475569; /* A softer text color for the message */
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: center; /* Center the buttons */
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Style the cancel button */
+.popup .btn-secondary {
+    background-color: #f1f5f9;
+    font-weight: 600;
+    width: 120px;
+}
+.popup .btn-secondary:hover {
+    background-color: #e2e8f0;
+}
+
+/* Style the confirm button */
+.popup .btn-danger {
+    font-weight: 600;
+    width: 120px;
+}
+
+/* --- Beautified Popup Buttons --- */
+
+.popup-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Arrange buttons side-by-side */
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Base style for both buttons */
+.popup .btn-secondary,
+.popup .btn-danger {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Specific style for the 'Cancel' button */
+.popup .btn-secondary {
+    background-color: var(--card-bg);
+    color: #475569; /* Softer text color */
+    border-color: var(--border-color);
+}
+
+.popup .btn-secondary:hover {
+    background-color: #f1f5f9; /* Light hover effect */
+    border-color: #cbd5e1;
+}
+
+/* Specific style for the 'Confirm' button */
+.popup .btn-danger {
+    background-color: #EF4444; /* A modern red */
+    color: white;
+    border-color: #EF4444;
+}
+
+.popup .btn-danger:hover {
+    background-color: #DC2626; /* A darker red on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}

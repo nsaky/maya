@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAYA Demo EMR | ForgeCrpyt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard_style.css">
+    <link rel="shortcut icon" href="../favicon.png" type="image/x-icon">
+</head>
+<body>
+    <header class="dashboard-header">
+        <a href="../index.html" class="logo-link">
+            <div class="logo">MAYA Demo EMR <span>by ForgeCrypt</span></div>
+        </a>
+        <nav>
+            <span class="doctor-name" data-lang="welcome_doctor">Welcome, Dr. ForgeCrypt</span>
+            <select id="languageSwitcher">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+            <button class="btn" id="addPatientBtn" data-lang="add_patient">Add Patient</button>
+        </nav>
+    </header>
+
+    <main id="dashboardView" class="dashboard-main">
+        <h2 data-lang="patient_records">Patient Records</h2>
+        <div class="patient-records-container" id="patientRecordsContainer">
+            </div>
+        
+        <div class="mock-elements">
+             <div class="mock-widget">
+                <h3 data-lang="appointments_today">Appointments Today</h3>
+                <p>5</p>
+            </div>
+            <div class="mock-widget">
+                <h3 data-lang="recent_activity">Recent Activity</h3>
+                <p data-lang="new_report_added">New lab report added for Patient ID: P002</p>
+            </div>
+        </div>
+    </main>
+    
+    <main id="fullPatientFormView" class="full-form-main hidden">
+        <h2 data-lang="new_patient_consultation">New Patient Consultation</h2>
+        <form id="fullPatientForm">
+             <div class="form-section patient-details-section">
+                 <p><strong data-lang="patient_id">Patient ID:</strong> <span id="formPatientId"></span></p>
+                 <p><strong data-lang="patient_name">Name:</strong> <span id="formPatientName"></span></p>
+                 <p><strong data-lang="patient_age">Age:</strong> <span id="formPatientAge"></span></p>
+                 <p><strong data-lang="patient_sex">Sex:</strong> <span id="formPatientSex"></span></p>
+             </div>
+             <div class="form-section">
+                 <label for="patientAddress" data-lang="address">Address</label>
+                 <textarea id="patientAddress" rows="2"></textarea>
+                 <label for="patientHistory" data-lang="patient_history">Patient History</label>
+                 <textarea id="patientHistory" rows="3"></textarea>
+             </div>
+             <div class="form-section diagnosis-section">
+                 <h3 data-lang="diagnosis">Diagnosis</h3>
+                 <div class="search-container">
+                     <input type="text" id="diagnosisSearch" class="search-bar" placeholder="Search by disease or symptom...">
+                     <div class="autocomplete-suggestions" id="autocompleteSuggestions"></div>
+                 </div>
+                 <div id="selectedDiagnosis" class="selected-diagnosis"></div>
+             </div>
+             <div class="form-section">
+                 <label for="prescribedTreatment" data-lang="prescribed_treatment">Prescribed Treatment</label>
+                 <textarea id="prescribedTreatment" rows="3"></textarea>
+             </div>
+             <div class="form-actions">
+                 <button type="submit" class="btn" data-lang="submit_record">Submit Record</button>
+             </div>
+         </form>
+    </main>
+
+    <div class="popup-overlay" id="addPatientInitialPopup">
+        <div class="popup">
+             <h2 data-lang="add_new_patient">Add New Patient</h2>
+             <form id="initialPatientForm">
+                 <div class="form-group"><label for="patientId" data-lang="patient_id">Patient ID</label><input type="text" id="patientId" required></div>
+                 <div class="form-group"><label for="patientName" data-lang="patient_name">Name</label><input type="text" id="patientName" required></div>
+                 <div class="form-group"><label for="patientAge" data-lang="patient_age">Age</label><input type="number" id="patientAge" required></div>
+                 <div class="form-group"><label for="patientSex" data-lang="patient_sex">Sex</label><select id="patientSex" required><option value="Male" data-lang="male">Male</option><option value="Female" data-lang="female">Female</option><option value="Other" data-lang="other">Other</option></select></div>
+                 <div class="popup-actions"><button type="button" class="btn-secondary" id="cancelInitialBtn" data-lang="cancel">Cancel</button><button type="submit" class="btn" data-lang="save_continue">Save and Continue</button></div>
+             </form>
+         </div>
+    </div>
+
+    <div class="popup-overlay" id="patientDetailsPopup">
+        <div class="popup large">
+            <h2 data-lang="patient_consultation_details">Patient Consultation Details</h2>
+            <div id="patientDetailsContent"></div>
+            <div class="popup-actions">
+                <button type="button" class="btn-danger" id="deleteRecordBtn" data-lang="delete_record">Delete Record</button>
+                <button type="button" class="btn-icon" data-lang="edit_record">Edit Record</button>
+                <button type="button" class="btn-secondary" id="closeDetailsBtn" data-lang="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup-overlay" id="successPopup">
+        <div class="popup">
+             <h2 data-lang="success">Success!</h2>
+             <p data-lang="record_saved">Patient record has been saved successfully.</p>
+             <div class="popup-actions">
+                 <button type="button" class="btn" id="successOkBtn" data-lang="okay">Okay</button>
+             </div>
+         </div>
+    </div>
+    
+    <script src="dashboard_script.js"></script>
+</body>
+</html>

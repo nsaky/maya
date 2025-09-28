@@ -1,0 +1,487 @@
+/* All CSS code from the previous response remains exactly the same. */
+:root {
+    --primary-color: #3B82F6; /* A slightly richer blue */
+    --secondary-color: #F97316; /* A vibrant orange for accents */
+    --background-color: #F8FAFC;
+    --text-color: #1E293B;
+    --card-bg: #FFFFFF;
+    --border-color: #E2E8F0;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --font-family: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* --- Login Page --- */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.login-form {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.login-form h2 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    width: 100%;
+}
+
+.btn:hover {
+    background-color: #2563EB;
+    transform: translateY(-2px);
+}
+
+.forgot-password {
+    display: block;
+    margin-top: 1rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.language-switcher-login {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+.language-switcher-login select {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+
+/* --- Dashboard --- */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2.5rem;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-header nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.doctor-name {
+    font-weight: 600;
+}
+
+.btn-icon {
+    background: none;
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    transition: background-color 0.3s;
+}
+.btn-icon:hover {
+    background-color: #f1f5f9;
+}
+
+.dashboard-main {
+    padding: 2.5rem;
+}
+
+.dashboard-main h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+.patient-records-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.record-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.record-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.patient-info h3 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1.3rem;
+}
+
+.patient-info p {
+    margin: 0.2rem 0 0;
+    color: #64748B;
+    font-size: 0.9rem;
+}
+
+.card-date {
+    background-color: #F1F5F9;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1.5rem;
+}
+
+.card-body p {
+    margin: 0.2rem 0;
+    font-size: 0.95rem;
+}
+.card-body p strong {
+    color: #475569;
+}
+
+
+.mock-elements {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.mock-widget {
+    flex: 1;
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+/* --- Popups --- */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.3s;
+}
+
+.popup-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.popup {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.popup.large {
+    max-width: 800px;
+}
+
+.popup h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn-secondary {
+    background-color: #e2e8f0;
+    color: var(--text-color);
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.btn-danger {
+    background-color: #EF4444;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+.btn-danger:hover {
+    background-color: #DC2626;
+}
+
+
+/* --- Full Patient Form --- */
+.hidden {
+    display: none;
+}
+.full-form-main {
+    padding: 2.5rem;
+    max-width: 900px;
+    margin: auto;
+}
+.form-section {
+    background: var(--card-bg);
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+.patient-details-section {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+.patient-details-section p {
+    font-size: 1rem;
+}
+.form-section label, .form-section h3 {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+.form-section input, .form-section textarea, .form-section select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin-bottom: 1rem;
+}
+.search-container {
+    position: relative;
+}
+.search-bar {
+    width: 100%;
+}
+.autocomplete-suggestions {
+    position: absolute;
+    width: 100%;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: var(--shadow);
+}
+.suggestion-card {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    position: relative;
+}
+.suggestion-card:hover {
+    background-color: #f1f5f9;
+}
+.suggestion-card:last-child {
+    border-bottom: none;
+}
+.suggestion-card p {
+    margin: 0.2rem 0;
+    font-size: 0.9rem;
+}
+.confidence-score {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+.selected-diagnosis {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 2px dashed var(--primary-color);
+    border-radius: 8px;
+    background-color: #eff6ff;
+}
+.form-actions {
+    text-align: right;
+}
+
+/* --- Decorated Language Switcher --- */
+
+#languageSwitcherLogin, #languageSwitcher {
+    -webkit-appearance: none; 
+    -moz-appearance: none;
+    appearance: none;
+
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 2rem 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-family: var(--font-family);
+    border-radius: 8px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#languageSwitcherLogin:focus, #languageSwitcher:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+#languageSwitcherLogin:hover, #languageSwitcher:hover {
+    border-color: #94a3b8;
+}
+
+/* --- Dashboard Header Styles --- */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* This vertically centers all items */
+    padding: 1rem 2.5rem;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* FIX: Made the logo a bit smaller and removed its bottom margin */
+.dashboard-header .logo {
+    font-size: 1.8rem;
+    margin-bottom: 0;
+}
+
+.dashboard-header nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* FIX: Ensures the doctor's name does not wrap to a new line */
+.doctor-name {
+    font-weight: 600;
+    white-space: nowrap; /* Prevents the text from wrapping */
+}
+
+.logo-link {
+    text-decoration: none;
+}
+
+.dashboard-header .logo {
+    font-size: 1.8rem;
+    margin-bottom: 0;
+}
+
+.logo span {
+    font-weight: 600;
+    color: #64748B;
+    font-size: 1rem;
+}
